@@ -1,0 +1,6 @@
+{
+  "name": "Text to Voiceover in Bangla",
+  "description": "Professional and natural Bengali voiceover generator with instant custom voice cloning capabilities powered by Gemini 3.1 TTS.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
