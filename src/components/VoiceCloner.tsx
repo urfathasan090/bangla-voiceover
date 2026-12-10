@@ -21,6 +21,9 @@ export default function VoiceCloner({ isOpen, onClose, onSaveClone, existingClon
   const [analysisStatus, setAnalysisStatus] = useState("");
   const [playbackPlaying, setPlaybackPlaying] = useState(false);
   const [voiceName, setVoiceName] = useState("আমার ক্লোন করা স্বর");
+  // NOTE: this hook must stay above the `if (!isOpen) return null` early return,
+  // otherwise React crashes with a hooks-order mismatch when the modal opens.
+  const [errorState, setErrorState] = useState<string | null>(null);
 
   const [metrics, setMetrics] = useState({
     pitch: 130,
@@ -128,8 +131,6 @@ export default function VoiceCloner({ isOpen, onClose, onSaveClone, existingClon
       setClonerState("idle");
     }
   };
-
-  const [errorState, setErrorState] = useState<string | null>(null);
 
   // Stop Recording
   const handleStopRecording = () => {
